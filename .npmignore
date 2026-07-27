@@ -1,0 +1,14 @@
+node_modules/
+build/
+out/
+jobs/
+public/uploads/
+public/generated/
+.env
+.env.local
+.DS_Store
+*.mp4
+*.webm
+*.mov
+*.gif
+

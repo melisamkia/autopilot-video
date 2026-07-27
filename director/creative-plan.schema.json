@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "summary",
+    "cta",
+    "format",
+    "platform",
+    "engine",
+    "mood",
+    "accentColor",
+    "backgroundColors",
+    "scenes"
+  ],
+  "properties": {
+    "title": {"type": "string", "maxLength": 58},
+    "summary": {"type": "string", "maxLength": 150},
+    "cta": {"type": "string", "maxLength": 48},
+    "format": {"type": "string", "enum": ["vertical", "square", "landscape"]},
+    "platform": {
+      "type": "string",
+      "enum": [
+        "tiktok",
+        "instagram_reel",
+        "youtube_short",
+        "linkedin",
+        "youtube",
+        "generic_vertical",
+        "generic_square",
+        "generic_landscape"
+      ]
+    },
+    "engine": {"type": "string", "enum": ["remotion", "hyperframes", "hybrid"]},
+    "mood": {"type": "string", "enum": ["bold", "clean", "warm", "cinematic"]},
+    "accentColor": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+    "backgroundColors": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["eyebrow", "title", "body", "durationSeconds", "kind", "metric", "items"],
+        "properties": {
+          "eyebrow": {"type": "string", "maxLength": 28},
+          "title": {"type": "string", "maxLength": 64},
+          "body": {"type": "string", "maxLength": 140},
+          "durationSeconds": {"type": "number", "minimum": 3, "maximum": 7},
+          "kind": {"type": "string", "enum": ["hook", "statement", "metric", "list", "quote", "cta"]},
+          "metric": {"type": "string", "maxLength": 18},
+          "items": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {"type": "string", "maxLength": 36}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090912" />
+    <title>Autopilot Video</title>
+    <meta name="description" content="Subí tu material. El Director crea la mejor versión automáticamente." />
+    <script>
+      if (window.location.protocol === "file:") {
+        window.location.replace("http://127.0.0.1:4173/");
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav>
+        <a class="brand" href="/" aria-label="Autopilot Video, inicio">
+          <span class="brand-mark"></span>
+          <span>AUTOPILOT <b>VIDEO</b></span>
+        </a>
+        <span class="privacy"><i></i> Dirección generativa activa</span>
+      </nav>
+
+      <section class="hero">
+        <div class="kicker"><span></span> TU DIRECTOR DE VIDEO AUTÓNOMO</div>
+        <h1>Vos traés la idea.<br /><em>Nosotros decidimos todo lo demás.</em></h1>
+        <p class="lede">Sin timelines. Sin templates para elegir. Sin configuraciones. El Director analiza, edita, revisa y entrega la mejor versión.</p>
+
+        <form id="create-form" class="creator">
+          <label class="prompt-wrap">
+            <span class="sr-only">Describí el video</span>
+            <textarea id="prompt" name="prompt" rows="4" placeholder="Ej: Creá un reel para presentar mi curso de fotografía. Quiero que se sienta premium y genere inscripciones."></textarea>
+            <button type="button" id="example-button" class="example-button">Usar un ejemplo</button>
+          </label>
+
+          <label id="drop-zone" class="drop-zone">
+            <input id="assets" name="assets" type="file" multiple accept="video/*,audio/*,image/*,.pdf" />
+            <span class="plus">+</span>
+            <span><b>Sumá tus archivos</b><small>Video, audio, imágenes o PDF · opcional</small></span>
+          </label>
+          <div id="file-list" class="file-list" aria-live="polite"></div>
+
+          <button class="create-button" type="submit">
+            <span>Crear la mejor versión</span>
+            <b>→</b>
+          </button>
+          <p id="form-error" class="error" role="alert"></p>
+        </form>
+
+        <div class="trust-row">
+          <span>✦ Formato automático</span>
+          <span>✦ Guion original</span>
+          <span>✦ Control de calidad</span>
+          <span>✦ Remotion + HyperFrames</span>
+        </div>
+      </section>
+
+      <section class="landing-story" aria-label="Cómo funciona">
+        <div class="section-heading">
+          <span>CÓMO FUNCIONA</span>
+          <h2>Tres pasos. Ninguna decisión técnica.</h2>
+          <p>Vos aportás la intención. El Director se ocupa de producir, revisar y entregar.</p>
+        </div>
+        <div class="story-grid">
+          <article><b>01</b><h3>Contá o subí</h3><p>Escribí una idea en tus palabras o sumá el material que ya tenés.</p></article>
+          <article><b>02</b><h3>El Director decide</h3><p>Elige estructura, ritmo, formato, estilo y motor sin pedirte configuraciones.</p></article>
+          <article><b>03</b><h3>Recibí la mejor versión</h3><p>El video se revisa y corrige automáticamente antes de quedar disponible.</p></article>
+        </div>
+      </section>
+
+      <section class="capabilities" aria-label="Capacidades">
+        <div class="section-heading">
+          <span>UN EQUIPO COMPLETO, POR DENTRO</span>
+          <h2>No tenés que aprender a editar.</h2>
+        </div>
+        <div class="capability-grid">
+          <article><i>DIRECTOR</i><h3>Historia y ritmo</h3><p>Convierte una intención simple en una estructura audiovisual clara.</p></article>
+          <article><i>EDITOR</i><h3>Cortes inteligentes</h3><p>Prioriza los mejores momentos y reduce pausas que frenan el video.</p></article>
+          <article><i>DISEÑO</i><h3>Gráficos y captions</h3><p>Aplica contraste, jerarquía, zonas seguras y motion graphics.</p></article>
+          <article><i>CONTROL</i><h3>Revisión automática</h3><p>Valida archivo, relación de aspecto y legibilidad antes de entregar.</p></article>
+        </div>
+      </section>
+
+      <section class="engine-note">
+        <div><span>TECNOLOGÍA INVISIBLE</span><h2>Dos motores. Una sola experiencia.</h2></div>
+        <p>Remotion y HyperFrames trabajan detrás de escena. El usuario nunca tiene que saber cuál conviene: Autopilot selecciona, combina o reemplaza el motor automáticamente.</p>
+      </section>
+
+      <section id="progress-panel" class="progress-panel" hidden>
+        <div class="progress-copy">
+          <span id="status-label">PREPARANDO</span>
+          <h2 id="status-message">El Director está analizando tu idea…</h2>
+          <p>No necesitás hacer nada. Vamos a tomar las decisiones por vos.</p>
+        </div>
+        <div class="meter"><i id="progress-bar"></i></div>
+        <div class="steps">
+          <span data-step="analyzing">Analizar</span>
+          <span data-step="planning">Dirigir</span>
+          <span data-step="rendering">Crear</span>
+          <span data-step="reviewing">Revisar</span>
+          <span data-step="completed">Entregar</span>
+        </div>
+      </section>
+
+      <section id="result-panel" class="result-panel" hidden>
+        <div class="result-copy">
+          <span class="success">✓ VERSIÓN APROBADA</span>
+          <h2>Tu video está listo.</h2>
+          <p id="quality-copy">Revisamos automáticamente imagen, formato y legibilidad.</p>
+          <div class="result-actions">
+            <a id="download-link" class="download" download>Descargar video</a>
+            <button id="new-video" type="button">Crear otro</button>
+          </div>
+        </div>
+        <video id="result-video" controls playsinline></video>
+      </section>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
